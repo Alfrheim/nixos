@@ -4,6 +4,7 @@
 {
   config,
   pkgs,
+  pkgsUnstable,
   lib,
   ...
 }: let
@@ -27,6 +28,11 @@ in {
   #   plugins = [pkgs.evolution-ews];
   # };
   programs.dconf.enable = true;
+  services.gvfs.enable = true;
+  services.onedrive = {
+    enable = false;
+    package = pkgsUnstable.onedrive;
+  };
 
   programs.zsh.enable = true;
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -210,6 +216,7 @@ in {
   };
 
   virtualisation.docker.enable = true;
+  virtualisation.docker.package = pkgs.docker_29;
 
   # Enable automatic login for the user.
   # services.xserver.displayManager.autoLogin.enable = true;
@@ -258,6 +265,9 @@ in {
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
+    jmtpfs
+    libmtp
+    mtpfs
     ventoy-full
     neovim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     wget
@@ -271,6 +281,7 @@ in {
 
     libsForQt5.qt5.qtquickcontrols2
     libsForQt5.qt5.qtgraphicaleffects
+    exfatprogs # for mkfs.exfat, fat for >4G files
   ];
   environment.variables = {
     EDITOR = "nvim";

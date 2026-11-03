@@ -2,7 +2,7 @@
   pkgs,
   lib,
   config,
-  helix-flake,
+  # helix-flake,
   pkgsUnstable,
   ...
 }:
@@ -77,8 +77,8 @@ in {
     programs.helix = {
       enable = true;
       defaultEditor = true;
-      package = helix-flake.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      #package = pkgsUnstable.helix;
+      # package = helix-flake.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      package = pkgsUnstable.helix;
       extraPackages = [
         pkgs.marksman
       ];

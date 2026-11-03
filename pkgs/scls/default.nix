@@ -24,10 +24,10 @@ in
       owner = "estin";
       repo = "simple-completion-language-server";
       rev = "main";
-      sha256 = "sha256-tSw2pf2F+2vrFxAr9O+klH1Ome2TT6xbUPc1OmSGMUU=";
+      sha256 = "sha256-wt7YXjf858hcID21vUttuyN2cJCbkKU1XAufP/9nK8Q=";
     };
 
-    cargoHash = "sha256-PLWNdw5O6hqwoh2naxXJGKSFcTvCios38/0cE/1zEok=";
+    cargoHash = "sha256-O1uacf/HYxL4muHAqQcJ1LOdasm88bC1EKluGnEd4hI=";
     doCheck = false;
 
     meta = with lib; {

@@ -225,7 +225,7 @@ in {
         #! Disable window flicker when autocomplete or tooltips appear
         windowrulev2 = nofocus,class:^(jetbrains-.*)$,title:^(win.*)$,floating:1
         windowrulev2 = opacity 0.80 0.80,class:^(Spotify)$
-        windowrulev2 = opacity 0.90 0.90,class:^(discord)$ #Discord-Electron
+        # windowrulev2 = opacity 0.90 0.90,class:^(discord)$ #Discord-Electron
 
         windowrulev2 = float,class:^(pavucontrol)$
         windowrulev2 = float,class:^(blueman-manager)$
@@ -346,7 +346,7 @@ in {
       wlr-randr
       wlogout
       ashell
-      pkgsUnstable.clipse
+      clipse
       hyprpolkitagent
     ];
 

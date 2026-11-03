@@ -12,7 +12,7 @@
 
       src = fetchurl {
         url = "https://download.ro.am/Roam/8a86d88cfc9da3551063102e9a4e2a83/latest/linux/x64/Roam.deb";
-        sha256 = "sha256-koI+saAncSYRaAObUB1o9gmbTMY+YyFZMZz0domiI+s=";
+        sha256 = "sha256-zfoKqNprBT5c+oD01yzJxQj1Q8Ep0ctjlF1us8RUZlA=";
       };
 
       nativeBuildInputs = [dpkg];

@@ -4,36 +4,26 @@
   lib,
   fetchFromGitHub,
   rustPlatform,
-  ...
 }:
-with import <nixpkgs>
-{
-  overlays = [
-    (import (fetchTarball "https://github.com/oxalica/rust-overlay/archive/master.tar.gz"))
-  ];
-}; let
-  rustPlatform = makeRustPlatform {
-    cargo = rust-bin.stable."1.81.0".default;
-    rustc = rust-bin.stable."1.81.0".default;
+rustPlatform.buildRustPackage rec {
+  pname = "logss";
+  version = "0.0.4";
+
+  src = fetchFromGitHub {
+    owner = "todoesverso";
+    repo = "logss";
+    rev = "9005905752ce6ac37b8d97a261446afe4c44a683";
+    hash = "sha256-b4yxePBe2SmMHXeI7PaipaixNlEPdZT480eSR+7RO04=";
   };
-in
-  rustPlatform.buildRustPackage rec {
-    pname = "Logss";
-    version = "0.0.4";
-    src = fetchFromGitHub {
-      owner = "todoesverso";
-      repo = "logss";
-      rev = "9005905752ce6ac37b8d97a261446afe4c44a683";
-      sha256 = "sha256-b4yxePBe2SmMHXeI7PaipaixNlEPdZT480eSR+7RO04=";
-    };
 
-    cargoHash = "sha256-+5taM8QQaeTwYGWW9CYNonDL824J+r1+mphEulVZriM=";
-    doCheck = false;
+  cargoHash = "sha256-+5taM8QQaeTwYGWW9CYNonDL824J+r1+mphEulVZriM=";
 
-    meta = with lib; {
-      description = "A TUI for logs";
-      homepage = "https://github.com/todoesverso/logss";
-      license = licenses.mit;
-      mainProgram = "logss";
-    };
-  }
+  doCheck = false;
+
+  meta = with lib; {
+    description = "A TUI for logs";
+    homepage = "https://github.com/todoesverso/logss";
+    license = licenses.mit;
+    mainProgram = "logss";
+  };
+}

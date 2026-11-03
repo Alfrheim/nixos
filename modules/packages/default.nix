@@ -109,7 +109,7 @@ in {
       networkmanagerapplet
       fastfetch
 
-      enpass
+      pkgsUnstable.enpass
       pkgsUnstable.proton-pass
       pkgsUnstable.protonmail-desktop
       pkgsUnstable.proton-authenticator
@@ -138,6 +138,7 @@ in {
 
       # organize
       taskwarrior3
+      libreoffice
 
       # net tools
       dnslookup
@@ -176,6 +177,7 @@ in {
       pkgsUnstable.signal-desktop
       pkgsUnstable.discord
       #pkgsUnstable.microsoft-edge #sound not working, can't find alsa, need to install throught .deb meanwhile
+      kdePackages.kdenlive #video editor
 
       jdk21
       pkgsUnstable.soapui

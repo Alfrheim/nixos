@@ -12,7 +12,7 @@
       url = "github:nix-community/home-manager/release-25.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    helix.url = "github:helix-editor/helix/master";
+    # helix.url = "github:helix-editor/helix/25.07.1";
     wezterm = {
       url = "github:wez/wezterm?dir=nix";
     };
@@ -48,6 +48,19 @@
     nixosConfigurations = {
       miniAlf = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
+
+        specialArgs = {
+          pkgsUnstable = import inputs.pkgsUnstable {
+            system = "x86_64-linux";
+            config = {
+              allowUnfree = true;
+              permittedInsecurePackages = [
+                "electron-39.8.10"
+              ];
+            };
+          };
+        };
+
         modules = [
           ./configuration.nix
           {
@@ -57,8 +70,9 @@
           }
           {
             nixpkgs.config.permittedInsecurePackages = [
-              "electron-25.9.0"
-              "electron-27.3.11"
+              # "electron-25.9.0"
+              # "electron-27.3.11"
+              "electron-39.8.10"
             ];
             # nixpkgs.config.packageOverrides = pkgs: {
             # soapui = pkgs.callPackage ./derivations/soapui.nix {};
@@ -83,12 +97,19 @@
               backupFileExtension = "backup";
               extraSpecialArgs = {
                 inherit inputs outputs;
-                helix-flake = inputs.helix;
+                # helix-flake = inputs.helix;
                 zen-browser-flake = inputs.zen-browser.packages.x86_64-linux.default;
                 pkgsUnstable = import inputs.pkgsUnstable {
-                  config.allowUnfree = true;
+                  system = "x86_64-linux";
+                  config = {
+                    allowUnfree = true;
+                    permittedInsecurePackages = [
+                      "electron-39.8.10"
+                    ];
+                  };
                 };
                 pkgsIdea = import inputs.nixpkgs-idea2022-2-5 {
+                  system = "x86_64-linux";
                   config.allowUnfree = true;
                 };
               };
@@ -107,8 +128,9 @@
           }
           {
             nixpkgs.config.permittedInsecurePackages = [
-              "electron-25.9.0"
-              "electron-27.3.11"
+              # "electron-25.9.0"
+              # "electron-27.3.11"
+              "electron-39.8.10"
             ];
             # nixpkgs.config.packageOverrides = pkgs: {
             # soapui = pkgs.callPackage ./derivations/soapui.nix {};
@@ -123,7 +145,7 @@
               backupFileExtension = "backup";
               extraSpecialArgs = {
                 inherit inputs outputs;
-                helix-flake = inputs.helix;
+                # helix-flake = inputs.helix;
                 pkgsUnstable = import inputs.pkgsUnstable {
                   config.allowUnfree = true;
                 };
