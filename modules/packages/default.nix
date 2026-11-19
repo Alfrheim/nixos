@@ -236,6 +236,8 @@ in {
       appimage-run
       wmctrl
 
+      pkgsUnstable.codex
+
       ripgrep
       ffmpeg
       tealdeer
