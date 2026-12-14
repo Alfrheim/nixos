@@ -27,6 +27,23 @@ with lib; let
 in {
   options.modules.packages = {enable = mkEnableOption "packages";};
   config = mkIf cfg.enable {
+    programs.autofirma = {
+      enable = true;
+      firefoxIntegration.profiles = {
+        default = {
+          enable = true;
+        };
+      };
+    };
+    # FNMT certificate configurator
+    programs.configuradorfnmt = {
+      enable = true;
+      firefoxIntegration.profiles = {
+        default = {
+          enable = true;
+        };
+      };
+    };
     programs.kitty = {
       enable = true;
     };
@@ -123,7 +140,7 @@ in {
       redshift
       geoclue2 #redshift dependency
       blueman
-      # spotify
+      spotify
       # ncspot
       kando
       gnomeExtensions.kando-integration

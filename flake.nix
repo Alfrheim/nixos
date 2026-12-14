@@ -25,6 +25,7 @@
       url = "github:abenz1267/walker";
       inputs.elephant.follows = "elephant";
     };
+    autofirma-nix.url = "github:nix-community/autofirma-nix";
   };
 
   outputs = inputs @ {
@@ -93,7 +94,12 @@
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
-              users.alfrheim = import ./user.nix;
+              users.alfrheim = {
+                imports = [
+                  ./user.nix
+                  inputs.autofirma-nix.homeManagerModules.default
+                ];
+              };
               backupFileExtension = "backup";
               extraSpecialArgs = {
                 inherit inputs outputs;

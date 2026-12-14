@@ -24,9 +24,16 @@ in {
         h264ify
         df-youtube
       ];
+      policies = {
+        SecurityDevices = {
+          "OpenSC PKCS11" = "${pkgs.opensc}/lib/opensc-pkcs11.so";
+          "DNIeRemote" = "${config.programs.dnieremote.finalPackage}/lib/libdnieremotepkcs11.so";
+        };
+      };
 
       # Privacy about:config settings
       profiles.alfrheim = {
+        id = 0;
         settings = {
           "browser.send_pings" = false;
           "browser.urlbar.speculativeConnect.enabled" = false;
